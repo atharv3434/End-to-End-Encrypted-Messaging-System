@@ -7,7 +7,7 @@ client before being sent to the server. The server **never sees plaintext**.
 
 ## Cryptographic Design
 
-```
+
 Alice wants to message Bob:
 
 1. Alice fetches Bob's public key from server
