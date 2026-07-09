@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🔐 E2E Encrypted Messenger</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<!-- ── Auth View ──────────────────────────────────────────────────────────── -->
+<div id="auth-view">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="lock-icon">🔐</div>
+      <h1>Secure Messenger</h1>
+      <p>End-to-end encrypted · Zero-knowledge server</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="login"    onclick="switchAuthTab('login')">Login</button>
+      <button class="tab-btn"        data-tab="register" onclick="switchAuthTab('register')">Register</button>
+    </div>
+
+    <!-- Login -->
+    <div id="login-panel" class="tab-panel">
+      <input id="login-user" type="text"     placeholder="Username" autocomplete="username" />
+      <input id="login-pass" type="password" placeholder="Password" autocomplete="current-password" />
+      <button class="btn btn-primary" onclick="login()">Login</button>
+      <p class="security-note">🔑 Your encryption keys are stored locally — never sent to the server.</p>
+    </div>
+
+    <!-- Register -->
+    <div id="register-panel" class="tab-panel hidden">
+      <input id="reg-user" type="text"     placeholder="Choose a username (3–32 chars)" autocomplete="username" />
+      <input id="reg-pass" type="password" placeholder="Choose a password (8+ chars)"  autocomplete="new-password" />
+      <button class="btn btn-primary" onclick="register()">Create Account</button>
+      <p class="security-note">🔐 An X25519 key pair is generated in your browser. The private key NEVER leaves this device.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── App View ───────────────────────────────────────────────────────────── -->
+<div id="app-view" class="hidden">
+  <header class="app-header">
+    <h2>🔐 E2E Messenger</h2>
+    <div class="header-right">
+      <span class="enc-badge">🔒 AES-256-GCM · X25519</span>
+      <span class="username-badge">👤 <span id="my-name"></span></span>
+      <button class="btn btn-secondary" onclick="loadUserList()">↻ Refresh</button>
+      <button class="btn btn-danger"    onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <!-- Sidebar: user list -->
+    <aside class="sidebar">
+      <div class="sidebar-header">Conversations</div>
+      <div id="users-list"></div>
+    </aside>
+
+    <!-- Chat pane -->
+    <main class="chat-pane">
+      <div class="chat-header" id="chat-header">Select a user to start chatting</div>
+      <div id="chat-box">
+        <div class="system-msg">
+          🔐 All messages are end-to-end encrypted.<br/>
+          The server can only see ciphertext — never your messages.
+        </div>
+      </div>
+      <div id="chat-input-area" class="hidden">
+        <textarea id="msg-input" rows="1" placeholder="Type a message… (Enter to send)"></textarea>
+        <button class="btn btn-primary" onclick="sendMessage()">Send 🔒</button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="/static/js/crypto.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
